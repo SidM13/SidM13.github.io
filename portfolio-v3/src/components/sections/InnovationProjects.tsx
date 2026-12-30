@@ -37,7 +37,6 @@ function Flagship() {
               <Leaf className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden />
               <span>{p.extra?.sustainability}</span>
             </p>
-            <p className="mt-5 font-mono text-xs text-muted">{p.type} · {p.status}</p>
             <div className="mt-6"><ProjectLinks links={p.links} compact /></div>
             <a href={projectHref(p.slug)} className="group mt-8 inline-flex items-center gap-2 self-start rounded-full border border-gold px-5 py-2.5 text-sm font-medium text-ink hover:bg-gold/10">
               Full case study: problem, journey, business model <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
