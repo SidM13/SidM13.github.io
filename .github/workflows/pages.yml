@@ -1,24 +1,17 @@
 name: Deploy portfolio to GitHub Pages
 
+# Pull requests build and test both sites. Only main deploys.
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,12 +19,59 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm run build
-      - uses: actions/configure-pages@v5
+          cache-dependency-path: |
+            portfolio-v3/package-lock.json
+            version6/package-lock.json
+
+      - name: Build Portfolio V3 for /
+        working-directory: portfolio-v3
+        run: |
+          npm ci
+          npm run check
+
+      - name: Build Version 6 for /version6/
+        working-directory: version6
+        run: |
+          npm ci
+          npm run build
+          npm run test:sites
+
+      - name: Combine both sites
+        run: |
+          node scripts/assemble-site.mjs
+          node scripts/verify-site.mjs
+
+      - name: Browser smoke test
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+          node scripts/smoke-test.mjs
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: screenshots
+          path: _smoke
+          if-no-files-found: ignore
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/client
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
