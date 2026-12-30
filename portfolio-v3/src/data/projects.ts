@@ -75,7 +75,7 @@ export const projects: ProjectItem[] = [
       "Presented as an AI prototype showcase for Stanford Continuing Studies’ “Building AI Products Through Rapid Prototyping” (Nov 30, 2026).",
     ],
     screenshots: [
-      { src: fixloopWeb, alt: "FixLoop website home page: “Repair Anything. Compare Prices. Reduce Waste.”", caption: "Website — GitHub Pages version (live)", source: "Captured from sidm13.github.io/FixLoop, Nov 30 2026" },
+      { src: fixloopWeb, alt: "FixLoop website home page: “Repair Anything. Compare Prices. Reduce Waste.”", caption: "Website — GitHub Pages version (live)", source: "Captured from sidm13.github.io/FixLoop, Dec 29 2026" },
       { src: fixloopThree, alt: "Slide titled Three Working Prototypes describing the FixLoop website, analytics dashboard with simulated data, and mobile app", caption: "Three working prototypes", source: "Stanford showcase deck, Nov 30 2026" },
       { src: fixloopWebShowcase, alt: "Slide showing the consumer-facing FixLoop website prototype and its key features", caption: "Consumer-facing website prototype", source: "Stanford showcase deck" },
       { src: fixloopMobileApp, alt: "Slide showing three FixLoop mobile app screens: scan your item, repair options and booking confirmed", caption: "Mobile app prototype · sample data", source: "Stanford showcase deck" },
