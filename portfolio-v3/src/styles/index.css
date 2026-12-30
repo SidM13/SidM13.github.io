@@ -34,6 +34,11 @@
   --tile: #ffffff;
   --cardinal: #8c1515;   /* Stanford red: on-campus accent */
   --slate: #5b6b85;      /* muted slate blue: online / secondary */
+  /* Continuing Education panel: always-dark crimson sidebar, ribbon and button */
+  --crimson: #7d0d18;
+  --crimson-deep: #54060f;
+  --crimson-soft: #a63a45;
+  --crimson-action: #8c1515;
   --grain-opacity: 0.05;
 }
 .dark {
@@ -52,6 +57,10 @@
   --tile: #ffffff;
   --cardinal: #e0868a;
   --slate: #9fb0cc;
+  --crimson: #47101c;
+  --crimson-deep: #230a14;
+  --crimson-soft: #74293a;
+  --crimson-action: #a31f29;
   --grain-opacity: 0.07;
 }
 
@@ -71,6 +80,12 @@
   --color-tile: var(--tile);
   --color-cardinal: var(--cardinal);
   --color-slate: var(--slate);
+  --color-crimson: var(--crimson);
+  --color-crimson-deep: var(--crimson-deep);
+  --color-crimson-soft: var(--crimson-soft);
+  --color-crimson-action: var(--crimson-action);
+  --color-ivory: #f6f3ec;        /* text and selected pill on the crimson sidebar, both themes */
+  --color-crimson-pill: #7d0d18; /* text on the ivory pill, both themes */
 
   --font-display: "DM Serif Display", "Iowan Old Style", Georgia, serif;
   --font-sans: "Fira Sans", ui-sans-serif, system-ui, sans-serif;
