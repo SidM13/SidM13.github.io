@@ -1,4 +1,6 @@
 node_modules/
 dist/
+_site/
+_smoke/
 .DS_Store
 implementation-*.png

@@ -1,0 +1,5 @@
+# https://sidm13.github.io/
+User-agent: *
+Allow: /
+
+Sitemap: https://sidm13.github.io/sitemap.xml
