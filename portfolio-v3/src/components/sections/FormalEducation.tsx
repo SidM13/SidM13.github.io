@@ -6,7 +6,6 @@ import { OrganizationLogo } from "@/components/OrganizationLogo";
 import { ReviewFlag } from "@/components/ReviewFlag";
 import { PhotoBackdrop } from "@/components/PhotoBackdrop";
 import { education } from "@/data/education";
-import { PHOTO_CREDITS_HREF } from "@/utils/router";
 
 export function FormalEducation() {
   return (
@@ -41,7 +40,6 @@ export function FormalEducation() {
           </Reveal>
         ))}
       </ol>
-      <p className="mt-4 text-right text-xs text-muted"><a className="link-underline hover:text-ink" href={PHOTO_CREDITS_HREF}>Photo credits</a></p>
     </SectionShell>
   );
 }

@@ -4,7 +4,7 @@
  * project cards that have no screenshot).
  *
  * These are photos of places, never of Siddharth (CLAUDE.md §7a).
- * Every Wikimedia Commons photo is credited on the Photo credits page (linked in the footer), as its licence requires.
+ * Every Wikimedia Commons photo is credited on the Photo credits page (#/photo-credits; its homepage link was removed at Siddharth's request). CC BY and CC BY-SA licences require credit.
  * WebP derivatives (≤1280px, q78); masters are the JPGs in the Version 4 repo SidM13/version4.
  */
 import nyit from "@/assets/photos/campus/nyit.webp";
