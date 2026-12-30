@@ -6,13 +6,14 @@ const readTheme = (): Theme => (document.documentElement.classList.contains("dar
 
 /**
  * Light/dark theme. Initial value is applied pre-paint in index.html
- * (saved choice, else system preference). Only an explicit toggle is persisted.
+ * (saved choice, else dark). Only an explicit toggle is persisted.
  */
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(readTheme);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0b1220" : "#f6f3ec");
   }, [theme]);
 
   const toggle = useCallback(() => {

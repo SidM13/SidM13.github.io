@@ -109,9 +109,14 @@ await Promise.all([
   check("v3-desktop", "/", desktop, async (page, expect) => {
     await v3Steps(page, expect);
     const dark = () => page.evaluate(() => document.documentElement.classList.contains("dark"));
-    const before = await dark();
-    await page.getByRole("button", { name: /theme|dark|light/i }).first().click();
-    expect(await dark() !== before, "theme toggle did nothing");
+    // The test browser reports a light system theme, so this checks the site's own default.
+    expect(await dark(), "first visit is not dark");
+    await page.getByRole("button", { name: "Switch to light mode" }).click();
+    expect(!(await dark()), "toggle did not switch to light");
+    await page.reload();
+    expect(!(await dark()), "light choice was not remembered");
+    await page.getByRole("button", { name: "Switch to dark mode" }).click();
+    expect(await dark(), "toggle did not switch back to dark");
   }),
   check("v3-mobile", "/", mobile, v3Steps),
   check("version6-desktop", "/version6/", desktop, async (page, expect, requests) => {
