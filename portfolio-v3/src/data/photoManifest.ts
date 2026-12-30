@@ -1,6 +1,7 @@
 /**
  * PHOTO MANIFEST — campus and workplace photographs used as card backgrounds
- * (Formal Education, Continuing Education, Professional Experience).
+ * (Formal Education, Continuing Education, Professional Experience, and
+ * project cards that have no screenshot).
  *
  * These are photos of places, never of Siddharth (CLAUDE.md §7a).
  * Every Wikimedia Commons photo is credited on the Photo credits page (linked in the footer), as its licence requires.
