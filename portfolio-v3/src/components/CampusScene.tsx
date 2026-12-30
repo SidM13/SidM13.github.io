@@ -1,3 +1,5 @@
+import { cn } from "@/utils/cn";
+
 /** One layered conifer: base centre (x, y), height h. */
 function tree(x: number, y: number, h: number) {
   const w = h * 0.3;
@@ -30,17 +32,17 @@ const TOWERS: Record<string, { body: string; windows: string }> = {
 export function CampusScene({ id, className }: { id: string; className?: string }) {
   const tower = TOWERS[id];
   return (
-    <svg aria-hidden viewBox="0 0 320 340" preserveAspectRatio="xMidYMax slice" className={className}>
+    <svg aria-hidden viewBox="0 0 320 340" preserveAspectRatio="xMidYMax slice" className={cn("[&_path]:transition-[fill] [&_path]:duration-300", className)}>
       {tower && (
         <>
-          <path d={tower.body} fill="var(--crimson-soft)" />
-          <path d={tower.windows} fill="var(--crimson-deep)" opacity="0.65" />
+          <path d={tower.body} fill="var(--campus-soft)" />
+          <path d={tower.windows} fill="var(--campus-deep)" opacity="0.65" />
         </>
       )}
-      <path d={[tree(66, 268, 140), tree(122, 268, 108), tree(18, 268, 92), tree(298, 268, 88), tree(178, 268, 56), tree(268, 268, 50)].join("")} fill="var(--crimson-deep)" />
-      <path d="M0 262C60 246 110 256 160 258S270 250 320 262V340H0Z" fill="var(--crimson-deep)" />
-      <path d="M0 312C90 262 210 252 320 282V340H0Z" fill="var(--crimson-soft)" opacity="0.55" />
-      <path d="M0 334C100 288 220 282 320 304V340H0Z" fill="var(--crimson)" />
+      <path d={[tree(66, 268, 140), tree(122, 268, 108), tree(18, 268, 92), tree(298, 268, 88), tree(178, 268, 56), tree(268, 268, 50)].join("")} fill="var(--campus-deep)" />
+      <path d="M0 262C60 246 110 256 160 258S270 250 320 262V340H0Z" fill="var(--campus-deep)" />
+      <path d="M0 312C90 262 210 252 320 282V340H0Z" fill="var(--campus-soft)" opacity="0.55" />
+      <path d="M0 334C100 288 220 282 320 304V340H0Z" fill="var(--campus)" />
     </svg>
   );
 }

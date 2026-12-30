@@ -34,11 +34,6 @@
   --tile: #ffffff;
   --cardinal: #8c1515;   /* Stanford red: on-campus accent */
   --slate: #5b6b85;      /* muted slate blue: online / secondary */
-  /* Continuing Education panel: always-dark crimson sidebar, ribbon and button */
-  --crimson: #7d0d18;
-  --crimson-deep: #54060f;
-  --crimson-soft: #a63a45;
-  --crimson-action: #8c1515;
   --grain-opacity: 0.05;
 }
 .dark {
@@ -57,12 +52,20 @@
   --tile: #ffffff;
   --cardinal: #e0868a;
   --slate: #9fb0cc;
-  --crimson: #47101c;
-  --crimson-deep: #230a14;
-  --crimson-soft: #74293a;
-  --crimson-action: #a31f29;
   --grain-opacity: 0.07;
 }
+
+/*
+ * Continuing Education panel colours, set by data-campus on the panel.
+ * campus = sidebar, -deep = trees, -soft = tower, -action = ribbon and button,
+ * -name = text on the ivory pill (and the heading in light mode).
+ */
+[data-campus="stanford"] { --campus: #7d0d18; --campus-deep: #54060f; --campus-soft: #a63a45; --campus-action: #8c1515; --campus-name: #7d0d18; }
+[data-campus="berkeley"] { --campus: #002a6b; --campus-deep: #001a47; --campus-soft: #3a62a3; --campus-action: #003a8c; --campus-name: #002a6b; }
+[data-campus="sjsu"] { --campus: #00508f; --campus-deep: #003361; --campus-soft: #3d86bf; --campus-action: #0062ab; --campus-name: #00508f; }
+.dark [data-campus="stanford"] { --campus: #47101c; --campus-deep: #230a14; --campus-soft: #74293a; --campus-action: #a31f29; }
+.dark [data-campus="berkeley"] { --campus: #0c2a66; --campus-deep: #06173b; --campus-soft: #2f5296; --campus-action: #2456b8; }
+.dark [data-campus="sjsu"] { --campus: #054672; --campus-deep: #032742; --campus-soft: #1f73a8; --campus-action: #0b70b5; }
 
 @theme inline {
   --color-paper: var(--paper);
@@ -80,12 +83,12 @@
   --color-tile: var(--tile);
   --color-cardinal: var(--cardinal);
   --color-slate: var(--slate);
-  --color-crimson: var(--crimson);
-  --color-crimson-deep: var(--crimson-deep);
-  --color-crimson-soft: var(--crimson-soft);
-  --color-crimson-action: var(--crimson-action);
-  --color-ivory: #f6f3ec;        /* text and selected pill on the crimson sidebar, both themes */
-  --color-crimson-pill: #7d0d18; /* text on the ivory pill, both themes */
+  --color-campus: var(--campus);
+  --color-campus-deep: var(--campus-deep);
+  --color-campus-soft: var(--campus-soft);
+  --color-campus-action: var(--campus-action);
+  --color-campus-name: var(--campus-name);
+  --color-ivory: #f6f3ec;        /* text and selected pill on the campus-coloured sidebar, both themes */
 
   --font-display: "DM Serif Display", "Iowan Old Style", Georgia, serif;
   --font-sans: "Fira Sans", ui-sans-serif, system-ui, sans-serif;

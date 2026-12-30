@@ -53,18 +53,18 @@ function CourseCard({ course }: { course: ContinuingCourse }) {
   );
 }
 
-/** Curved lower edge of the photo: a crimson ribbon above the card colour. */
+/** Curved lower edge of the photo: a ribbon in the campus colour above the card colour. */
 function PhotoWave() {
   return (
     <svg aria-hidden viewBox="0 0 1200 120" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-14 w-full sm:h-20 lg:h-28">
-      <path d="M0 40C140 -10 270 2 420 32C640 72 820 88 960 84C1080 78 1150 46 1200 8V120H0Z" fill="var(--crimson-action)" />
+      <path d="M0 40C140 -10 270 2 420 32C640 72 820 88 960 84C1080 78 1150 46 1200 8V120H0Z" fill="var(--campus-action)" />
       <path d="M0 72C140 4 270 6 420 34C640 74 820 90 960 88C1080 86 1150 66 1200 38V120H0Z" fill="var(--card)" />
     </svg>
   );
 }
 
 /**
- * Continuing education — one panel: a crimson sidebar with the institution timeline,
+ * Continuing education — one panel in the selected university's colour: a sidebar with the institution timeline,
  * and the selected institution's photo, logo, details and coursework cards on the right.
  * Deep links (#cont-stanford, #cont-berkeley, #cont-sjsu) select the matching tab.
  */
@@ -110,9 +110,10 @@ export function ContinuingEducation() {
           {/* Deep-link targets for #cont-<id> */}
           {continuing.map((x) => <span key={x.id} id={`cont-${x.id}`} aria-hidden className="absolute top-0 scroll-mt-28" />)}
 
-          <div className="grid grid-cols-1 overflow-hidden rounded-[inherit] md:min-h-[46rem] md:grid-cols-[15rem_1fr] lg:grid-cols-[18rem_1fr] 2xl:grid-cols-[21rem_1fr]">
+          <div data-campus={e.id} className="grid grid-cols-1 overflow-hidden rounded-[inherit] md:min-h-[46rem] md:grid-cols-[15rem_1fr] lg:grid-cols-[18rem_1fr] 2xl:grid-cols-[21rem_1fr]">
             {/* Institution tabs */}
-            <div className="relative isolate overflow-hidden bg-linear-to-b from-crimson-deep via-crimson to-crimson px-5 py-6 text-ivory sm:px-8 md:px-4 md:py-10 lg:px-5 lg:py-12">
+            <div className="relative isolate overflow-hidden bg-campus px-5 transition-colors duration-300 py-6 text-ivory sm:px-8 md:px-4 md:py-10 lg:px-5 lg:py-12">
+              <span aria-hidden className="absolute inset-x-0 top-0 -z-10 h-96 bg-linear-to-b from-black/45 to-transparent" />
               <CampusScene id={e.orgId} className="absolute inset-x-0 bottom-0 -z-10 hidden h-80 w-full md:block lg:h-96" />
               <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] lg:text-sm">
                 <GraduationCap className="h-6 w-6 shrink-0 lg:h-7 lg:w-7" strokeWidth={1.5} aria-hidden />Education
@@ -127,13 +128,13 @@ export function ContinuingEducation() {
                       aria-selected={selected} aria-controls="cont-panel" tabIndex={selected ? 0 : -1} onClick={() => setActive(i)}
                       className={cn(
                         "relative flex min-h-12 items-center py-2.5 pl-11 pr-2 text-left font-display text-lg leading-snug transition-colors lg:pl-12 2xl:text-xl",
-                        selected ? "text-crimson-pill" : "text-ivory/90 hover:text-ivory",
+                        selected ? "text-campus-name" : "text-ivory/90 hover:text-ivory",
                       )}>
                       {/* Timeline: line to the next institution, then the marker */}
                       {i < continuing.length - 1 && <span aria-hidden className="absolute -bottom-1 left-[15px] top-1/2 w-0.5 bg-ivory/70 md:-bottom-3" />}
                       {i > 0 && <span aria-hidden className="absolute bottom-1/2 left-[15px] top-0 w-0.5 bg-ivory/70" />}
                       {selected && <m.span layoutId="cont-tab-pill" aria-hidden className="absolute inset-y-0 left-4 right-0 rounded-full bg-ivory shadow-[0_6px_18px_-8px_rgb(0_0_0/0.6)]" />}
-                      <span aria-hidden className={cn("absolute top-1/2 -translate-y-1/2 rounded-full border-ivory bg-crimson", selected ? "left-0 h-8 w-8 border-[3px] ring-2 ring-inset ring-crimson-pill" : "left-2 h-4 w-4 border-2")} />
+                      <span aria-hidden className={cn("absolute top-1/2 -translate-y-1/2 rounded-full border-ivory bg-campus", selected ? "left-0 h-8 w-8 border-[3px] ring-2 ring-inset ring-campus-name" : "left-2 h-4 w-4 border-2")} />
                       <span className="relative">{x.institution}</span>
                     </button>
                   );
@@ -158,7 +159,7 @@ export function ContinuingEducation() {
                     <header className="relative -mt-8 flex flex-col items-start gap-4 sm:-mt-8 sm:flex-row sm:items-end sm:gap-6 lg:-mt-16 lg:pl-8">
                       <OrganizationLogo id={e.orgId} size="xl" decorative className={cn("rounded-2xl shadow-[0_10px_28px_-10px_rgb(14_23_41/0.55)]", assetsById[e.orgId]?.aspect === "wide" ? "lg:h-32 lg:w-56" : "lg:h-32 lg:w-32")} />
                       <div className="min-w-0 sm:border-l sm:border-line-strong sm:pl-6">
-                        <h3 className="font-display text-3xl leading-tight text-cardinal lg:text-[2.6rem] dark:text-ink">{e.institution}</h3>
+                        <h3 className="font-display text-3xl leading-tight text-campus-name lg:text-[2.6rem] dark:text-ink">{e.institution}</h3>
                         <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-muted lg:text-lg">
                           <span className="whitespace-nowrap">{e.period}</span>
                           <span aria-hidden className="h-4 w-px bg-line-strong" />
@@ -190,7 +191,7 @@ export function ContinuingEducation() {
                     {/* An odd number of courses leaves the last right-hand cell free for the button. */}
                     <p className={cn("mt-7 flex justify-end", e.courses.length % 2 === 1 && "lg:-mt-14")}>
                       <a href={DETAILS_HREF} target="_blank" rel="noopener noreferrer"
-                        className="group relative inline-flex items-center gap-2 rounded-full bg-crimson-action px-7 py-3 font-medium text-white shadow-[0_8px_20px_-10px_rgb(0_0_0/0.6)] transition-[filter] hover:brightness-115">
+                        className="group relative inline-flex items-center gap-2 rounded-full bg-campus-action px-7 py-3 font-medium text-white shadow-[0_8px_20px_-10px_rgb(0_0_0/0.6)] transition-[filter] hover:brightness-115">
                         View course details<span className="sr-only"> in the Academic CV (PDF, opens in a new tab)</span>
                         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
                       </a>
