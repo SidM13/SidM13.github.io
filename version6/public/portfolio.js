@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const badgeObserver = new MutationObserver(removeLegacyBadge);
   badgeObserver.observe(document.body, { childList: true, subtree: true });
 
-  const siteBase = window.location.pathname.startsWith("/Portfolio-") ? "/Portfolio-" : "";
+  const siteBase = window.location.pathname.startsWith("/version6") ? "/version6" : "";
   const assetBase = `${siteBase}/assets`;
   const headerMark = document.querySelector('header a[href="#home"] > span:first-child');
   if (headerMark) {
