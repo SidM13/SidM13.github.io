@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
-import { ArrowRight, Leaf, Search, Sparkles, X } from "lucide-react";
+import { ArrowRight, Leaf, Play, Search, Sparkles, X } from "lucide-react";
 import { SectionShell } from "@/components/Container";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Reveal } from "@/components/Reveal";
@@ -8,13 +8,48 @@ import { OrganizationLogo } from "@/components/OrganizationLogo";
 import { ReviewFlag, REVIEW_MODE } from "@/components/ReviewFlag";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ProjectLinks } from "@/components/projects/ProjectLinks";
-import { VideoWalkthrough } from "@/components/projects/VideoWalkthrough";
 import { visibleProjects } from "@/data/projects";
-import { PROJECT_CATEGORIES, type ProjectCategory } from "@/types/content";
+import { PROJECT_CATEGORIES, type ProjectCategory, type ProjectItem } from "@/types/content";
 import { projectHref } from "@/utils/router";
 import { cn } from "@/utils/cn";
 
 const all = visibleProjects(REVIEW_MODE);
+
+/** Flagship screenshot. When the project has a video file, clicking the picture plays it in place. */
+function FlagshipMedia({ shot, video }: { shot: ProjectItem["screenshots"][number]; video: ProjectItem["video"] }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const image = (
+    <img src={shot.src} srcSet={shot.thumb ? `${shot.thumb} 480w, ${shot.src} 1440w` : undefined} sizes="(min-width: 1024px) 55vw, 100vw" alt={shot.alt} width={1440} height={900} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+  );
+  // play() runs inside the click so browsers allow sound; nothing downloads before that.
+  const start = () => {
+    setPlaying(true);
+    void ref.current?.play().catch(() => { /* native controls stay available */ });
+    ref.current?.focus();
+  };
+  return (
+    <figure className="relative">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-black shadow-2xl ring-1 ring-white/10">
+        {video && (
+          <video ref={ref} src={video.src} controls playsInline preload="none" tabIndex={playing ? 0 : -1} aria-hidden={!playing} aria-label={video.title} className="absolute inset-0 h-full w-full" />
+        )}
+        {!video && image}
+        {video && !playing && (
+          <button type="button" onClick={start} aria-label={`Play video: ${video.title}`} className="group absolute inset-0 cursor-pointer focus-visible:outline-none">
+            {image}
+            <span className="absolute inset-0 grid place-items-center bg-navy/10 transition-colors group-hover:bg-navy/20">
+              <span className="grid h-16 w-16 place-items-center rounded-full bg-white/95 text-navy shadow-xl ring-1 ring-black/10 transition-transform group-hover:scale-105 group-focus-visible:ring-4 group-focus-visible:ring-gold sm:h-20 sm:w-20">
+                <Play className="ml-1 h-7 w-7 fill-current sm:h-8 sm:w-8" aria-hidden />
+              </span>
+            </span>
+          </button>
+        )}
+      </div>
+      <figcaption className="mt-2 font-mono text-[0.7rem] uppercase tracking-widest text-white/60">{playing && video ? video.title : shot.caption}</figcaption>
+    </figure>
+  );
+}
 
 function Flagship() {
   const p = all.find((x) => x.flagship)!;
@@ -37,7 +72,6 @@ function Flagship() {
               <Leaf className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden />
               <span>{p.extra?.sustainability}</span>
             </p>
-            <p className="mt-5 font-mono text-xs text-muted">{p.type} · {p.status}</p>
             <div className="mt-6"><ProjectLinks links={p.links} compact /></div>
             <a href={projectHref(p.slug)} className="group mt-8 inline-flex items-center gap-2 self-start rounded-full border border-gold px-5 py-2.5 text-sm font-medium text-ink hover:bg-gold/10">
               Full case study: problem, journey, business model <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
@@ -45,10 +79,7 @@ function Flagship() {
           </div>
           <div className="relative flex flex-col justify-center bg-navy p-6 sm:p-10 lg:col-span-7">
             <span aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgb(212_176_106/0.22),transparent_60%)]" />
-            <figure className="relative">
-              <img src={hero.src} srcSet={hero.thumb ? `${hero.thumb} 480w, ${hero.src} 1440w` : undefined} sizes="(min-width: 1024px) 55vw, 100vw" alt={hero.alt} width={1440} height={900} loading="lazy" decoding="async" className="w-full rounded-lg shadow-2xl ring-1 ring-white/10" />
-              <figcaption className="mt-2 font-mono text-[0.7rem] uppercase tracking-widest text-white/60">{hero.caption}</figcaption>
-            </figure>
+            <FlagshipMedia shot={hero} video={p.video} />
             <ul className="relative mt-5 grid grid-cols-3 gap-3">
               {thumbs.map((t) => (
                 <li key={t.src}>
@@ -59,11 +90,6 @@ function Flagship() {
             </ul>
           </div>
         </div>
-        {p.video && (
-          <div className="relative border-t border-white/10 bg-navy p-6 sm:p-10">
-            <VideoWalkthrough video={p.video} id="flagship-video-title" onDark />
-          </div>
-        )}
       </article>
     </Reveal>
   );
