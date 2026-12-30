@@ -1,5 +1,7 @@
 import { ArrowRight, Star } from "lucide-react";
 import { OrganizationLogo } from "@/components/OrganizationLogo";
+import { PhotoBackdrop } from "@/components/PhotoBackdrop";
+import { photoFor } from "@/data/photoManifest";
 import type { ProjectItem } from "@/types/content";
 import { projectHref } from "@/utils/router";
 
@@ -10,6 +12,12 @@ export function ProjectCard({ p }: { p: ProjectItem }) {
       {shot ? (
         <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-paper-2">
           <img src={shot.thumb ?? shot.src} srcSet={shot.thumb ? `${shot.thumb} 480w, ${shot.src} 1440w` : undefined} sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw" width={480} height={300} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+        </div>
+      ) : p.logoId && photoFor(p.logoId) ? (
+        // No screenshot: use the same workplace photo as the Professional Experience entry.
+        <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-paper-2">
+          <PhotoBackdrop orgId={p.logoId} className="[mask-image:none]" />
+          <OrganizationLogo id={p.logoId} size="lg" decorative className="absolute bottom-4 left-6 shadow-lg" />
         </div>
       ) : (
         <div className="relative flex aspect-[16/9] items-center justify-center border-b border-line bg-paper-2">
