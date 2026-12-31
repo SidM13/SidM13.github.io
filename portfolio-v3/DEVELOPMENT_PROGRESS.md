@@ -164,7 +164,7 @@ Navigation updated: Experience · Education · Projects · Research · Publicati
 - CR-35: republish the FixLoop Lovable site and dashboard, or send new URLs.
 - CR-38: confirm Sidereal ownership.
 - CR-37: confirm Chargeman scope and that the client can be named.
-- CR-30: choose which Stanford course title to show in Education.
+- CR-30: resolved 2026-12-30. Education shows "Building AI Products Through Rapid Prototyping", as on the certificate.
 
 ## Phase 5: Production readiness ✅ (2026-11-30), deployment pending approval
 
