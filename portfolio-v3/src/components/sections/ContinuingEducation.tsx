@@ -24,7 +24,7 @@ const COURSE_ICONS: Record<string, LucideIcon> = {
   "Go-to-Market Business Strategy": ChartNoAxesCombined,
   "Leading the Future of Finance": Database,
   "Introduction to Python Programming": Code,
-  "Rapid AI Prototyping": Lightbulb,
+  "Building AI Products Through Rapid Prototyping": Lightbulb,
   Marketing: Megaphone,
   Leadership: Users,
   "Project Management": ClipboardList,

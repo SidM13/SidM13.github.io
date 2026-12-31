@@ -21,7 +21,7 @@ export const continuing: ContinuingItem[] = [
       { title: "Go-to-Market Business Strategy", delivery: "On campus" },
       { title: "Leading the Future of Finance", delivery: "Online" },
       { title: "Introduction to Python Programming", delivery: "Online" },
-      { title: "Rapid AI Prototyping", delivery: "Online", review: ["CR-30"] },
+      { title: "Building AI Products Through Rapid Prototyping", delivery: "Online" },
     ] },
   { id: "berkeley", orgId: "berkeley", institution: "University of California, Berkeley", type: "Summer Program", period: "2019", location: "Berkeley, USA", review: ["CR-07"],
     courses: [{ title: "Marketing" }, { title: "Leadership" }, { title: "Project Management" }] },
